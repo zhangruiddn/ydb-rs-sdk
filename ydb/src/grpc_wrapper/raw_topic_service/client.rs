@@ -26,7 +26,8 @@ pub(crate) struct RawTopicClient {
 impl RawTopicClient {
     pub fn new(service: InterceptedChannel) -> Self {
         Self {
-            service: TopicServiceClient::new(service),
+            service: TopicServiceClient::new(service)
+                .max_decoding_message_size(128 * 1024 * 1024),
         }
     }
 
